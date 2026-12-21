@@ -1,24 +1,28 @@
 
 #include "../hpp/main.hpp"
-#include <SFML/Graphics/RenderWindow.hpp>
-#include <SFML/Graphics/Text.hpp>
-#include <SFML/Window/Keyboard.hpp>
-
-using namespace sf;
-using namespace std;
-
-void gestioninput(Event event, RenderWindow &window);
-void importpolice();
-void writetext(Text &txt, String str);
+#include "../hpp//input.hpp"
+#include <SFML/Graphics/CircleShape.hpp>
+#include <SFML/Window/Context.hpp>
+#include <SFML/Window/ContextSettings.hpp>
+#include <SFML/Window/Window.hpp>
+#include <SFML/Window/WindowStyle.hpp>
 
 Font font;
 Text txt;
+RenderWindow window;
+Input input;
+CircleShape circle(100);
+int x = 0;
+int y = 0;
 
 int main()
 {
-    RenderWindow window;
-    window.create(sf::VideoMode(largeur,hauteur),"ma fenetre");
+    ContextSettings options;
+    options.antialiasingLevel = 8;
+    window.create(sf::VideoMode(largeur,hauteur),"ma fenetre",Style::Default,options);
     window.setVerticalSyncEnabled(true);
+    circle.setFillColor(Color(100,50,200));
+    circle.setOrigin(-200,-200);
 
     importpolice();
     string str = "bonjour";
@@ -29,41 +33,17 @@ int main()
         Event event;
 
         while(window.pollEvent(event)){
-            gestioninput(event,window);
+            input.gestioninput(event,window);
+            checkbtn();
         }
-
+        
         window.clear(Color::Cyan);
         window.draw(txt);
+        window.draw(circle);
         window.display();
     }
 
     return 0;
-}
-
-
-
-void gestioninput(Event event, RenderWindow &window){
-    if(event.type == Event::Closed){
-        window.close();
-    }
-    if(event.type == Event::KeyPressed){
-        if (event.key.code == Keyboard::Space){
-            window.close();
-        }
-    }
-    if(event.type == Event::MouseButtonPressed){
-        if (event.mouseButton.button == Mouse::Left){
-            writetext(txt, "clic gauche");
-        }
-    }
-    if(event.type == Event::MouseButtonPressed){
-        if (event.mouseButton.button == Mouse::Right){
-            writetext(txt, "clic right");
-        }
-    }
-    if(Keyboard::isKeyPressed(Keyboard::Up)){
-        writetext(txt, "on va en haut");
-    }
 }
 
 
@@ -78,5 +58,33 @@ void writetext(Text &txt, String str){
     txt.setString(str);
     txt.setCharacterSize(50);
     txt.setFillColor(Color::Magenta);
-    txt.setPosition(400,300);
+    txt.setPosition(x,y);
 }
+
+void deplacercercle(CircleShape &circle){
+    circle.setPosition(x,y);
+}
+
+void checkbtn(){
+    if(input.GetButton().left == true){
+        writetext(txt, "gauche");
+        deplacercercle(circle);
+        x -= 10;
+    };
+    if(input.GetButton().right == true){
+        writetext(txt, "droite");
+        deplacercercle(circle);
+        x += 10;
+        if (x>600){
+            x = 600;
+        }
+    };
+    if(input.GetButton().up == true){
+        writetext(txt, "haut");
+        y -= 10;
+    };
+    if(input.GetButton().down == true){
+        writetext(txt, "bas");
+        y += 10;
+    };
+};
