@@ -36,8 +36,10 @@ int main()
 
         while(window.pollEvent(event)){
             input.gestioninput(event,window);
-            checkbtn();
         }
+
+        checkbtn();
+
         balle.deplacer(deltatime,plateforme);
         window.clear(Color::Cyan);
         plateforme.draw(window);
@@ -57,9 +59,9 @@ void importpolice(){
 
 void checkbtn(){
     if(input.GetButton().left == true){
-        plateforme.deplacer(-10,0);
+        plateforme.deplacer(-1,0);
     };
     if(input.GetButton().right == true){
-        plateforme.deplacer(10, 0);
+        plateforme.deplacer(1, 0);
     };
 };
