@@ -1,4 +1,5 @@
 #include "../hpp/perso.hpp"
+#include <SFML/Graphics/Rect.hpp>
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <SFML/System/Vector2.hpp>
 
@@ -22,5 +23,11 @@ int Plateforme::getvie(){
 }
 
 void Plateforme::deplacer(int x, int y){
-    plateforme.setPosition(x,y);
+    if (!(plateforme.getPosition().x + x > 700 || plateforme.getPosition().x + x < 0)){
+        plateforme.move(x,y);
+    }
+}
+
+FloatRect Plateforme::getGlobalBounds(){
+    return plateforme.getGlobalBounds();
 }
